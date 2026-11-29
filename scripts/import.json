@@ -1,0 +1,28 @@
+{
+    "schema": [
+        {
+            "label": "person",
+            "type": "VERTEX",
+            "primary": "id",
+            "properties": [
+                {"name": "id", "type": "INT64"},
+                {"name": "name", "type": "STRING"},
+                {"name": "pagerank", "type": "DOUBLE", "optional": true},
+                {"name": "community", "type": "INT64", "optional": true},
+                {"name": "similar", "type": "STRING", "optional": true}
+            ]
+        },
+        {
+            "label": "friend",
+            "type": "EDGE",
+            "constraints": [["person", "person"]]
+        }
+    ],
+    "files": [
+        {"path": "/mnt/d/wsl-tugraph/lab2/person.csv", "label": "person", "format": "CSV", "header": 1,
+         "columns": ["id", "name"]},
+        {"path": "/mnt/d/wsl-tugraph/lab2/friend.csv", "label": "friend", "format": "CSV", "header": 0,
+         "SRC_ID": "person", "DST_ID": "person",
+         "columns": ["SRC_ID", "DST_ID"]}
+    ]
+}
