@@ -9,20 +9,25 @@
                 {"name": "name", "type": "STRING"},
                 {"name": "pagerank", "type": "DOUBLE", "optional": true},
                 {"name": "community", "type": "INT64", "optional": true},
-                {"name": "similar", "type": "STRING", "optional": true}
+                {"name": "similar", "type": "STRING", "optional": true},
+                {"name": "louvain", "type": "INT64", "optional": true}
             ]
         },
         {
-            "label": "friend",
+            "label": "trust",
             "type": "EDGE",
-            "constraints": [["person", "person"]]
+            "constraints": [["person", "person"]],
+            "properties": [
+                {"name": "rating", "type": "INT64"},
+                {"name": "ts", "type": "INT64"}
+            ]
         }
     ],
     "files": [
-        {"path": "/mnt/d/wsl-tugraph/lab2/person.csv", "label": "person", "format": "CSV", "header": 1,
+        {"path": "/mnt/d/wsl-tugraph/lab2b/person.csv", "label": "person", "format": "CSV", "header": 1,
          "columns": ["id", "name"]},
-        {"path": "/mnt/d/wsl-tugraph/lab2/friend.csv", "label": "friend", "format": "CSV", "header": 0,
+        {"path": "/mnt/d/wsl-tugraph/lab2b/trust.csv", "label": "trust", "format": "CSV", "header": 0,
          "SRC_ID": "person", "DST_ID": "person",
-         "columns": ["SRC_ID", "DST_ID"]}
+         "columns": ["SRC_ID", "DST_ID", "rating", "ts"]}
     ]
 }
